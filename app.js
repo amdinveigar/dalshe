@@ -178,7 +178,6 @@ const I18N_ROWS = [
 ["Разожми челюсть, если она напряжена, и немного опусти плечи. Позволь дыханию идти само собой. Не делай глубоких вдохов через силу и не задерживай дыхание.","Relax your jaw if it's tense and lower your shoulders a little. Let your breathing happen naturally. Don't force deep breaths or hold your breath.","Розслаб щелепу, калі вона напружена, і трохи опусти плечі. Дозволь диханню йти природно. Не рабі глибоких вдихів через силу й не затримуй дихання."],
 ["Если можешь, выбери один простой следующий шаг: сделать глоток воды, сесть в более удобное место или написать человеку, которому доверяешь. Не обязательно проходить все шаги.","If you can, choose one simple next step: take a sip of water, move somewhere more comfortable or message someone you trust. You don't have to complete every step.","Калі можаш, выберы один простий наступны крок: зрабіць ковток води, сісти у зручніше месца або написати чалавеку, якій довіряеш. Не абавязкова проходити всі кроки."],
 ];
-];
 const I18N = Object.fromEntries(I18N_ROWS.map(row => [row[0], { RU: row[0], EN: row[1], BE: row[2] }]));
 const LANG_KEY = "dalshe-language-v1";
 function currentLanguage() {
