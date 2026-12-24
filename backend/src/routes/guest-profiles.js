@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db/pool');
 const { createGuestProfile, findGuestProfile } = require('../services/guest-profile-service');
+const env = require('../config/env');
 
 const COOKIE_NAME = 'dalshe_guest';
 const ALLOWED_LOCALES = new Set(['ru', 'en', 'hy-AM', 'uk']);
@@ -15,7 +16,7 @@ function cookieOptions() {
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/api/v1',
-    maxAge: 180 * 24 * 60 * 60 * 1000
+    maxAge: env.guestProfileTtlDays * 24 * 60 * 60 * 1000
   };
 }
 
@@ -52,6 +53,21 @@ router.get('/me', async (req, res, next) => {
       createdAt: profile.created_at,
       expiresAt: profile.expires_at
     }});
+  } catch (err) { next(err); }
+});
+
+router.delete('/me', async (req, res, next) => {
+  try {
+    const profile = await resolveProfile(req, res);
+    if (!profile) return;
+    await pool.execute('DELETE FROM guest_profiles WHERE id = ?', [profile.id]);
+    res.clearCookie(COOKIE_NAME, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/api/v1'
+    });
+    res.status(204).end();
   } catch (err) { next(err); }
 });
 
