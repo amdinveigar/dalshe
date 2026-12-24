@@ -42,7 +42,7 @@ function navigate(page, options = {}) {
   if (!pageEls[page]) page = "home";
   const currentPage = document.querySelector(".page.active");
   if (currentPage && currentPage.id === `page-${page}`) return;
-  // Native cross-fade where supported; CSS entrance animation is the fallback.
+  // Slow, gentle cross-fade; CSS handles browsers without View Transitions.
   if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.startViewTransition(() => renderPage(page, options));
   } else {
