@@ -1,4 +1,4 @@
-const CACHE = "dalshe-pwa-v5";
+const CACHE = "dalshe-pwa-v6";
 const CORE = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icons/icon.svg","./icons/apple-touch-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
