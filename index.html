@@ -18,6 +18,16 @@
         <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5-2.5-7.5-6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 14 17 17.5 12 20Z"/><path d="M12 18V8m0 6c-2.5-.3-4-1.7-4.7-3.6M12 13c2.2-.3 3.6-1.5 4.3-3.3"/></svg></span>
         <span>Дальше</span>
       </a>
+
+      <label class="language-control" for="languageSelect">
+        <span class="language-label">Язык</span>
+        <select id="languageSelect" aria-label="Язык интерфейса">
+          <option value="RU">RU</option>
+          <option value="EN">EN</option>
+          <option value="AM">AM</option>
+          <option value="UK">UK</option>
+        </select>
+      </label>
       <button class="icon-button" id="settingsButton" aria-label="Настройки" title="Настройки">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a7.8 7.8 0 0 1-1.7 1l-.2 1.6h-3l-.3-1.6a7.8 7.8 0 0 1-1.7-1l-1.5.6-1.5-2.6 1.3-1a7 7 0 0 1 0-2l-1.3-1 1.5-2.6 1.5.6a7.8 7.8 0 0 1 1.7-1l.3-1.6h3l.2 1.6a7.8 7.8 0 0 1 1.7 1l1.5-.6 1.5 2.6-1.3 1a7 7 0 0 1 0 1.9Z"/></svg>
       </button>
@@ -47,6 +57,8 @@
           <button class="action-card lilac" data-go="learn"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6.2 4.2 9.2 4.6 12 6v14c-2.8-1.4-5.8-1.8-9-0.5zM21 5.5C17.8 4.2 14.8 4.6 12 6v14c2.8-1.4 5.8-1.8 9-0.5z"/></svg></span><span class="card-arrow">↗</span><strong>Научиться</strong><small>Быт, деньги, работа</small></button>
           <button class="action-card peach" data-go="support"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.6 12 21 12 21z"/></svg></span><span class="card-arrow">↗</span><strong>Помочь себе</strong><small>Дневник и упражнения</small></button>
           <button class="action-card blue" data-go="help"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 20c.5-4 3-6 7.5-6 2 0 3.5.5 4.7 1.4L12.8 18H9l-2 2z"/><path d="m16 16 5 5"/></svg></span><span class="card-arrow">↗</span><strong>Специалист</strong><small>Найти помощь рядом</small></button>
+
+          <button class="action-card mint" data-go="programs"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8m-8 4h8"/></svg></span><span class="card-arrow">↗</span><strong>Программы</strong><small>Пошаговая поддержка</small></button>
           <button class="action-card green" data-go="path"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5M17 5h4v2a5 5 0 0 1-5 5M12 11v6m-4 4h8m-7-4h6v4H9z"/></svg></span><span class="card-arrow">↗</span><strong>Мои достижения</strong><small>Смотреть свой прогресс</small></button>
         </div>
         <section class="support-banner"><div class="support-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.6 12 21 12 21z"/></svg></div><div><strong>Сейчас непросто?</strong><p>Можно остановиться, выдохнуть и выбрать, какая поддержка нужна.</p></div><button class="round-arrow" data-go="support" aria-label="Открыть поддержку">↗</button></section>
@@ -148,6 +160,39 @@
         <button class="danger-button" id="clearDataButton">Очистить мои отметки</button>
         <p class="tiny-note">Не вводи сюда полное имя, адрес, диагнозы или другие чувствительные сведения. Эта версия — демонстрационный прототип.</p>
       </section>
+
+      <section class="page" id="page-programs" aria-labelledby="programsTitle">
+        <div class="page-intro">
+          <p class="eyebrow">СВОЙ ТЕМП И СВОЙ МАРШРУТ</p>
+          <h1 id="programsTitle">Программы<span class="brand-period">.</span></h1>
+          <p>Поддерживающие и образовательные маршруты. Можно начать с любого направления, сделать паузу или вернуться позже.</p>
+        </div>
+        <div class="program-audience-grid">
+          <article class="program-audience-card">
+            <span class="program-audience-icon">♡</span>
+            <div><h2>Мне нужна поддержка</h2><p>Материалы и программы для человека, который столкнулся с зависимостью или хочет изменить привычный образ жизни.</p></div>
+          </article>
+          <article class="program-audience-card family">
+            <span class="program-audience-icon">⌂</span>
+            <div><h2>Я хочу помочь близкому</h2><p>Отдельные материалы о поддержке, границах, общении и заботе о собственном благополучии.</p></div>
+          </article>
+        </div>
+        <div class="program-section-heading">
+          <p class="eyebrow">НАПРАВЛЕНИЯ</p>
+          <h2>Выбери то, что сейчас ближе</h2>
+          <p>Это стартовая структура. Содержание программ будет постепенно разрабатываться и проходить профессиональную проверку.</p>
+        </div>
+        <div class="program-grid">
+          <article class="program-card"><span class="program-number">01</span><div><h3>Первые шаги</h3><p>Как разобраться в ситуации, подготовиться к разговору со специалистом и найти подходящую поддержку.</p><span class="program-tag">ЗНАКОМСТВО И ПОИСК ПОМОЩИ</span></div></article>
+          <article class="program-card"><span class="program-number">02</span><div><h3>Повседневное восстановление</h3><p>Небольшие бытовые задачи, распорядок, привычки и возвращение устойчивости в повседневную жизнь.</p><span class="program-tag">ПОВСЕДНЕВНОСТЬ</span></div></article>
+          <article class="program-card"><span class="program-number">03</span><div><h3>Эмоциональная устойчивость</h3><p>Образовательные материалы о стрессе, тревоге, эмоциях и способах бережной самоподдержки.</p><span class="program-tag">ЭМОЦИОНАЛЬНАЯ ПОДДЕРЖКА</span></div></article>
+          <article class="program-card family"><span class="program-number">04</span><div><h3>Поддержка близких</h3><p>Как общаться без давления, устанавливать границы, помогать и не забывать о себе.</p><span class="program-tag">ДЛЯ РОДНЫХ И ДРУЗЕЙ</span></div></article>
+          <article class="program-card"><span class="program-number">05</span><div><h3>Возвращение к самостоятельной жизни</h3><p>Работа, обучение, отношения, социальные связи и личные цели.</p><span class="program-tag">САМОСТОЯТЕЛЬНОСТЬ</span></div></article>
+          <article class="program-card"><span class="program-number">06</span><div><h3>Сложные моменты и возвращение к помощи</h3><p>План поддержки, распознавание ситуаций риска и обращение за профессиональной помощью без осуждения.</p><span class="program-tag">ПЛАН ПОДДЕРЖКИ</span></div></article>
+        </div>
+        <div class="program-note"><strong>Важно</strong><p>Программы «Дальше» предназначены для образования и поддержки и не заменяют медицинскую помощь, диагностику или лечение. Не нужно проходить их по порядку. Если нужна срочная помощь, обратись в местную экстренную службу.</p></div>
+      </section>
+
     </main>
 
     <nav class="bottom-nav" aria-label="Основная навигация">
