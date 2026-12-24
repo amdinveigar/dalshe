@@ -7,15 +7,14 @@
 
 ## Рекомендуемая схема первого развёртывания
 - Домен и DNS: Cloudflare, основной адрес `dalshe.org`.
-- Frontend: Cloudflare Pages, Git-интеграция с GitHub, build command пустой, output directory — `.` (корень репозитория).
+- Frontend: Cloudflare Workers Builds, GitHub-интеграция; Worker `dalshe` раздаёт только папку `public/` из `wrangler.jsonc`.
 - Backend: Node.js + Express на отдельном VPS/Node-хостинге; предполагаемый API-хост — `api.dalshe.org`.
 - Database: MySQL 8+ на Backend-сервере либо управляемый MySQL. Доступ к БД только из серверной сети.
-- Файлы и секреты: не хранить в публичном репозитории; секреты задавать в окружении хостинга.
 
-Не смешивать настройку Cloudflare Pages с мастером создания Worker. Команда `npx wrangler deploy` не нужна для текущей публикации статического сайта. Workers можно рассмотреть позже для отдельных функций, если появится конкретная необходимость.
+Workers Builds — подходящий путь для текущего интерфейса Cloudflare. В конфигурации репозитория задан статический каталог `public/`; команда сборки не нужна, Deploy command остаётся `npx wrangler deploy`. Не публиковать корень репозитория как каталог ассетов: там находятся серверный код, SQL-схемы и документация.
 
 ## Клиент
-Текущие файлы остаются в корне: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `icons/`. Не переносить их в `public/` без отдельной миграции, чтобы не сломать GitHub Pages и PWA-пути.
+Корневые файлы сайта сохранены для прежнего GitHub Pages. Для Workers подготовлена отдельная копия публичных файлов в `public/`: `index.html`, `app.js`, `styles.css`, `sw.js`, `manifest.webmanifest`, `icons/icon.svg`. Каталог указан в `wrangler.jsonc`. Не добавлять в `public/` секреты, исходники Backend, SQL или внутреннюю документацию.
 
 ## Сервер
 - Runtime: Node.js 20+.
