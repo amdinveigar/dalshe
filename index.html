@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="Дальше — спокойное пространство поддержки и маленьких шагов вперёд.">
+  <title>Дальше — шаг за шагом</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Дальше — главная">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5-2.5-7.5-6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 14 17 17.5 12 20Z"/><path d="M12 18V8m0 6c-2.5-.3-4-1.7-4.7-3.6M12 13c2.2-.3 3.6-1.5 4.3-3.3"/></svg></span>
+        <span>дальше<span class="brand-period">.</span></span>
+      </a>
+      <button class="icon-button" id="settingsButton" aria-label="Настройки" title="Настройки">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a7.8 7.8 0 0 1-1.7 1l-.2 1.6h-3l-.3-1.6a7.8 7.8 0 0 1-1.7-1l-1.5.6-1.5-2.6 1.3-1a7 7 0 0 1 0-2l-1.3-1 1.5-2.6 1.5.6a7.8 7.8 0 0 1 1.7-1l.3-1.6h3l.2 1.6a7.8 7.8 0 0 1 1.7 1l1.5-.6 1.5 2.6-1.3 1a7 7 0 0 1 0 1.9Z"/></svg>
+      </button>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+      <section class="page active" id="page-home" aria-labelledby="welcomeTitle">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЁ ПРОСТРАНСТВО</div>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="hero-kicker">Рад, что ты здесь</p>
+            <h1 id="welcomeTitle">Ты не один.<br><em>Дальше — вместе.</em></h1>
+            <p class="hero-text">Не нужно менять всё сразу. Иногда достаточно одного небольшого шага.</p>
+            <button class="primary-button" data-go="path">Мой следующий шаг <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="art-sprout">✳</div>
+          </div>
+          <span class="hero-index">01 / 04</span>
+        </section>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">НАЧНИ С МАЛОГО</p><h2>Чем я могу помочь?</h2></div>
+          <span class="heading-note">Выбирай свой темп</span>
+        </div>
+        <div class="action-grid">
+          <button class="action-card lilac" data-go="learn"><span class="action-icon">✳</span><span class="card-arrow">↗</span><strong>Научиться</strong><small>Быт, деньги, работа</small></button>
+          <button class="action-card peach" data-go="support"><span class="action-icon">☼</span><span class="card-arrow">↗</span><strong>Помочь себе</strong><small>Упражнения и опора</small></button>
+          <button class="action-card blue" data-go="help"><span class="action-icon">⌁</span><span class="card-arrow">↗</span><strong>Специалист</strong><small>Как найти помощь</small></button>
+          <button class="action-card green" data-go="path"><span class="action-icon">↗</span><span class="card-arrow">↗</span><strong>Мой путь</strong><small>Цели и достижения</small></button>
+        </div>
+
+        <section class="support-banner">
+          <div class="support-symbol">♡</div>
+          <div><strong>Сейчас непросто?</strong><p>Можно остановиться, выдохнуть и выбрать, какая поддержка нужна.</p></div>
+          <button class="round-arrow" data-go="support" aria-label="Открыть поддержку">↗</button>
+        </section>
+        <p class="quiet-note">Тебе не нужно проходить этот путь идеально. Достаточно продолжать.</p>
+      </section>
+
+      <section class="page" id="page-path" aria-labelledby="pathTitle">
+        <div class="page-intro"><p class="eyebrow">ТВОЙ ПРОГРЕСС</p><h1 id="pathTitle">Мой путь<span class="brand-period">.</span></h1><p>Большие перемены складываются из небольших действий. Отмечай то, что важно именно сегодня.</p></div>
+        <div class="stat-panel"><div><span class="stat-label">МОЯ ОТМЕТКА СЕГОДНЯ</span><strong id="checkinStatus">Ещё не отмечено</strong></div><span class="stat-flower">✳</span></div>
+        <div class="content-card">
+          <div class="card-topline"><span class="eyebrow">МАЛЕНЬКИЙ ШАГ</span><span class="pill">На сегодня</span></div>
+          <h2>Что я могу сделать для себя?</h2>
+          <p class="muted">Выбери простое действие. Оно не обязано быть большим.</p>
+          <div class="goal-list" id="goalList">
+            <label><input type="checkbox" data-goal="water"><span class="custom-check"></span><span>Выпить стакан воды</span></label>
+            <label><input type="checkbox" data-goal="walk"><span class="custom-check"></span><span>Немного прогуляться или подышать у окна</span></label>
+            <label><input type="checkbox" data-goal="contact"><span class="custom-check"></span><span>Написать человеку, которому доверяю</span></label>
+          </div>
+          <p class="tiny-note">Отметки сохраняются только в этом браузере на устройстве.</p>
+        </div>
+        <div class="content-card reflection-card"><span class="eyebrow">НАПОМИНАНИЕ</span><h2>Прогресс — это не прямая линия.</h2><p>Трудный день не отменяет того, что ты уже сделал. Можно начать с маленького шага снова.</p></div>
+      </section>
+
+      <section class="page" id="page-learn" aria-labelledby="learnTitle">
+        <div class="page-intro"><p class="eyebrow">ПОЛЕЗНЫЕ НАВЫКИ</p><h1 id="learnTitle">Учиться жить<br>по-новому<span class="brand-period">.</span></h1><p>Практичные темы, которые помогают постепенно возвращать самостоятельность.</p></div>
+        <div class="learning-list">
+          <article class="learning-card"><span class="learning-number">01</span><div><h2>Быт и забота о себе</h2><p>Распорядок дня, питание, сон и простые домашние дела.</p><span class="topic-tag">ПОВСЕДНЕВНОСТЬ</span></div><span class="learning-mark">↗</span></article>
+          <article class="learning-card"><span class="learning-number">02</span><div><h2>Деньги без стресса</h2><p>Планирование расходов, бюджет и финансовые привычки.</p><span class="topic-tag">ФИНАНСЫ</span></div><span class="learning-mark">↗</span></article>
+          <article class="learning-card"><span class="learning-number">03</span><div><h2>Работа и учёба</h2><p>Поиск возможностей, резюме и возвращение к обучению.</p><span class="topic-tag">САМОРЕАЛИЗАЦИЯ</span></div><span class="learning-mark">↗</span></article>
+          <article class="learning-card"><span class="learning-number">04</span><div><h2>Общение и границы</h2><p>Как говорить о своих потребностях и просить о помощи.</p><span class="topic-tag">ОТНОШЕНИЯ</span></div><span class="learning-mark">↗</span></article>
+        </div>
+        <p class="tiny-note">Это стартовая библиотека тем. Материалы будем добавлять и проверять постепенно.</p>
+      </section>
+
+      <section class="page" id="page-support" aria-labelledby="supportTitle">
+        <div class="page-intro"><p class="eyebrow">БЕРЕЖНО К СЕБЕ</p><h1 id="supportTitle">Поддержка<span class="brand-period">.</span></h1><p>Не обязательно справляться в одиночку. Выбери то, что может помочь прямо сейчас.</p></div>
+        <div class="breathing-card"><span class="eyebrow">ПАУЗА НА МИНУТУ</span><div class="breathing-orb" id="breathingOrb"><span id="breathingText">Вдохни</span></div><p id="breathingHint">Мягко вдохни, затем спокойно выдохни. Повтори несколько раз в удобном темпе.</p><button class="secondary-button" id="breathingButton">Начать упражнение</button></div>
+        <div class="content-card"><span class="eyebrow">ЖИВАЯ ПОДДЕРЖКА</span><h2>Свяжись с тем, кому доверяешь</h2><p class="muted">Это может быть близкий человек, лечащий специалист или местная служба помощи.</p><a class="text-link" href="#help" data-go="help">Как найти специалиста <span>↗</span></a></div>
+        <div class="urgent-card"><strong>Если ты в непосредственной опасности</strong><p>Обратись в местную экстренную службу или попроси человека рядом помочь тебе прямо сейчас. Это приложение не является экстренной службой и не отправляет вызовы.</p></div>
+      </section>
+
+      <section class="page" id="page-help" aria-labelledby="helpTitle">
+        <div class="page-intro"><p class="eyebrow">НЕ НУЖНО ИСКАТЬ В ОДИНОЧКУ</p><h1 id="helpTitle">Найти помощь<span class="brand-period">.</span></h1><p>Несколько ориентиров, с которых можно начать поиск профессиональной поддержки.</p></div>
+        <div class="content-card"><span class="help-icon">✳</span><h2>Врач-психиатр или нарколог</h2><p>Может оценить состояние, обсудить безопасный план лечения и варианты дальнейшей поддержки.</p></div>
+        <div class="content-card"><span class="help-icon">♡</span><h2>Психолог или психотерапевт</h2><p>Помогает работать с переживаниями, привычками, стрессом и причинами, которые могут сопровождать употребление.</p></div>
+        <div class="content-card"><span class="help-icon">⌂</span><h2>Реабилитационные программы</h2><p>Уточняй квалификацию специалистов, условия проживания, методы работы, стоимость и возможность связи с близкими.</p></div>
+        <div class="privacy-note"><strong>Важно</strong><p>Проверяй лицензии и квалификацию организаций. Остерегайся обещаний гарантированного излечения и методов, основанных на принуждении или унижении.</p></div>
+      </section>
+
+      <section class="page" id="page-profile" aria-labelledby="profileTitle">
+        <div class="page-intro"><p class="eyebrow">ТВОИ НАСТРОЙКИ</p><h1 id="profileTitle">Профиль<span class="brand-period">.</span></h1><p>Пока это локальная версия без аккаунта. Никакие данные не отправляются на сервер.</p></div>
+        <div class="profile-card"><div class="profile-avatar">Д</div><div><strong>Моё пространство</strong><p>Имя можно будет добавить позже</p></div></div>
+        <div class="content-card settings-row"><div><strong>Локальные данные</strong><p class="muted">Отметки хранятся в браузере на этом устройстве.</p></div><span class="local-badge">НА УСТРОЙСТВЕ</span></div>
+        <button class="danger-button" id="clearDataButton">Очистить мои отметки</button>
+        <p class="tiny-note">Не вводи сюда полное имя, адрес, диагнозы или другие чувствительные сведения. Эта версия — демонстрационный прототип.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Главная</span></button>
+      <button class="nav-item" data-page="path"><span class="nav-icon">↗</span><span>Мой путь</span></button>
+      <button class="nav-item" data-page="support"><span class="nav-icon">♡</span><span>Поддержка</span></button>
+      <button class="nav-item" data-page="profile"><span class="nav-icon">○</span><span>Профиль</span></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

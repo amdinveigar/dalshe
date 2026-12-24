@@ -1,0 +1,19 @@
+{
+  "name": "Дальше — пространство поддержки",
+  "short_name": "Дальше",
+  "description": "Спокойное пространство поддержки и маленьких шагов вперёд.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#f5f7f4",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
