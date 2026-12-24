@@ -130,6 +130,64 @@ breathButton.addEventListener("click", () => {
   setBreathPhase("in");
 });
 
+
+const exerciseSteps = {
+  visual: [
+    "Не торопясь, выбери один предмет вокруг себя. Просто посмотри на него так, как удобно.",
+    "Заметь два-три цвета или оттенка на этом предмете. Не нужно искать их специально.",
+    "Если хочется, отметь про себя его форму, края или фактуру. Можно также просто назвать предмет.",
+    "Теперь мягко переведи внимание на другой предмет или на пространство вокруг. На этом можно закончить."
+  ],
+  panic: [
+    "Если возможно, устройся так, чтобы было удобно и устойчиво. Почувствуй поверхность под собой и опору под стопами. Если вставать или двигаться некомфортно — не нужно.",
+    "Оглянись вокруг в своём темпе. Назови про себя место, где находишься, и сегодняшний день — если это помогает.",
+    "Найди глазами три нейтральных предмета. Можно назвать их цвет или назначение. Не нужно пристально смотреть на одну точку.",
+    "Разожми челюсть, если она напряжена, и немного опусти плечи. Позволь дыханию идти само собой. Не делай глубоких вдохов через силу и не задерживай дыхание.",
+    "Если можешь, выбери один простой следующий шаг: сделать глоток воды, сесть в более удобное место или написать человеку, которому доверяешь. Не обязательно проходить все шаги."
+  ]
+};
+document.querySelectorAll("[data-exercise]").forEach(card => {
+  const type = card.dataset.exercise;
+  const step = card.querySelector("[data-exercise-step]");
+  const progress = card.querySelector("[data-exercise-progress]");
+  const start = card.querySelector('[data-exercise-action="start"]');
+  const next = card.querySelector('[data-exercise-action="next"]');
+  const stop = card.querySelector('[data-exercise-action="stop"]');
+  let index = -1;
+
+  function finish() {
+    index = -1;
+    step.textContent = "На этом можно остановиться. Спасибо, что уделил себе время. Не нужно добиваться какого-то особого результата.";
+    progress.textContent = "Упражнение завершено";
+    start.hidden = false;
+    start.textContent = "Повторить";
+    next.hidden = true;
+    stop.hidden = true;
+  }
+  function showStep() {
+    step.textContent = exerciseSteps[type][index];
+    progress.textContent = `Шаг ${index + 1} из ${exerciseSteps[type].length} · можно остановиться в любой момент`;
+    start.hidden = true;
+    next.hidden = false;
+    next.textContent = index === exerciseSteps[type].length - 1 ? "Завершить" : "Следующий шаг";
+    stop.hidden = false;
+  }
+  card.addEventListener("click", event => {
+    const button = event.target.closest("[data-exercise-action]");
+    if (!button) return;
+    const action = button.dataset.exerciseAction;
+    if (action === "start") {
+      index = 0;
+      showStep();
+    } else if (action === "next") {
+      if (index >= exerciseSteps[type].length - 1) finish();
+      else { index += 1; showStep(); }
+    } else if (action === "stop") {
+      finish();
+    }
+  });
+});
+
 document.getElementById("clearDataButton").addEventListener("click", () => {
   if (!confirm("Удалить все отметки, сохранённые этим прототипом в браузере?")) return;
   state = { date: localDateKey(), goals: [] }; saveState();
