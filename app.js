@@ -2,6 +2,7 @@
 // Локализация интерфейса. Внутренний код армянского языка — AM.
 const I18N_ROWS = [
 ["Дальше — шаг за шагом","Dalshe — one step at a time","Դալշե — քայլ առ քայլ","Далі — крок за кроком"],
+["Дальше — спокойное пространство поддержки и маленьких шагов вперёд.","Dalshe — a calm space for support and small steps forward.","Դալշեն աջակցության և փոքր քայլերի հանգիստ տարածք է։","Далі — спокійний простір підтримки та маленьких кроків уперед."],
 ["ТВОЁ ПРОСТРАНСТВО","YOUR SPACE","ՔՈ ՏԱՐԱԾՔԸ","ТВІЙ ПРОСТІР"],
 ["Рад, что ты здесь","Glad you're here","Ուրախ ենք, որ այստեղ ես","Раді, що ти тут"],
 ["Ты не один.","You are not alone.","Դու մենակ չես։","Ти не один."],
@@ -220,7 +221,7 @@ function applyLanguage() {
   });
   document.title = tr("Дальше — шаг за шагом");
   const description = document.querySelector('meta[name="description"]');
-  if (description) description.content = tr("Не нужно менять всё сразу. Иногда достаточно одного небольшого шага.");
+  if (description) description.content = tr("Дальше — спокойное пространство поддержки и маленьких шагов вперёд.");
 }
 document.addEventListener("DOMContentLoaded", () => {
   const select = document.getElementById("languageSelect");
