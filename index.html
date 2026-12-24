@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f7f4">
+  <meta name="theme-color" content="#fbfaf7">
   <meta name="description" content="Дальше — спокойное пространство поддержки и маленьких шагов вперёд.">
   <title>Дальше — шаг за шагом</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -16,7 +16,7 @@
     <header class="topbar">
       <a class="brand" href="#home" data-go="home" aria-label="Дальше — главная">
         <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5-2.5-7.5-6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 14 17 17.5 12 20Z"/><path d="M12 18V8m0 6c-2.5-.3-4-1.7-4.7-3.6M12 13c2.2-.3 3.6-1.5 4.3-3.3"/></svg></span>
-        <span>дальше<span class="brand-period">.</span></span>
+        <span>Дальше</span>
       </a>
       <button class="icon-button" id="settingsButton" aria-label="Настройки" title="Настройки">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2 1-1.5 2.6-1.5-.6a7.8 7.8 0 0 1-1.7 1l-.2 1.6h-3l-.3-1.6a7.8 7.8 0 0 1-1.7-1l-1.5.6-1.5-2.6 1.3-1a7 7 0 0 1 0-2l-1.3-1 1.5-2.6 1.5.6a7.8 7.8 0 0 1 1.7-1l.3-1.6h3l.2 1.6a7.8 7.8 0 0 1 1.7 1l1.5-.6 1.5 2.6-1.3 1a7 7 0 0 1 0 1.9Z"/></svg>
@@ -26,25 +26,31 @@
     <main id="mainContent" tabindex="-1">
       <section class="page active" id="page-home" aria-labelledby="welcomeTitle">
         <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЁ ПРОСТРАНСТВО</div>
-        <section class="hero">
-          <div class="hero-copy">
-            <p class="hero-kicker">Рад, что ты здесь</p>
-            <h1 id="welcomeTitle">Ты не один.<br><em>Дальше — вместе.</em></h1>
-            <p class="hero-text">Не нужно менять всё сразу. Иногда достаточно одного небольшого шага.</p>
-            <button class="primary-button" data-go="path">Мой следующий шаг <span aria-hidden="true">↗</span></button>
-          </div>
-          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="art-sprout">✳</div></div>
-          <span class="hero-index">01 / 04</span>
-        </section>
+        <div class="home-dashboard">
+          <section class="hero">
+            <div class="hero-copy">
+              <p class="hero-kicker">Рад, что ты здесь</p>
+              <h1 id="welcomeTitle">Ты не один.<br><em>Дальше — вместе.</em></h1>
+              <p class="hero-text">Не нужно менять всё сразу. Иногда достаточно одного небольшого шага.</p>
+              <button class="primary-button" data-go="path">Продолжить путь <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="art-sprout">✳</div></div>
+          </section>
+          <aside class="progress-card" aria-label="Твой прогресс">
+            <div class="progress-card-head"><div><span class="progress-symbol">▥</span><strong>Твой прогресс</strong></div><span class="progress-period">Сегодня</span></div>
+            <div class="progress-main"><div class="progress-ring"><span>✳</span></div><div><strong id="homeProgressCount">0 / 3</strong><span>маленьких<br>шагов отмечено</span></div></div>
+            <div class="progress-message"><span>✦</span> Каждый шаг важен</div>
+          </aside>
+        </div>
         <div class="section-heading"><div><p class="eyebrow">НАЧНИ С МАЛОГО</p><h2>Чем я могу помочь?</h2></div><span class="heading-note">Выбирай свой темп</span></div>
         <div class="action-grid">
-          <button class="action-card lilac" data-go="learn"><span class="action-icon">✳</span><span class="card-arrow">↗</span><strong>Научиться</strong><small>Быт, деньги, работа</small></button>
-          <button class="action-card peach" data-go="support"><span class="action-icon">☼</span><span class="card-arrow">↗</span><strong>Помочь себе</strong><small>Упражнения и опора</small></button>
-          <button class="action-card blue" data-go="help"><span class="action-icon">⌁</span><span class="card-arrow">↗</span><strong>Специалист</strong><small>Как найти помощь</small></button>
-          <button class="action-card green" data-go="path"><span class="action-icon">↗</span><span class="card-arrow">↗</span><strong>Мой путь</strong><small>Цели и достижения</small></button>
+          <button class="action-card lilac" data-go="learn"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6.2 4.2 9.2 4.6 12 6v14c-2.8-1.4-5.8-1.8-9-0.5zM21 5.5C17.8 4.2 14.8 4.6 12 6v14c2.8-1.4 5.8-1.8 9-0.5z"/></svg></span><span class="card-arrow">↗</span><strong>Научиться</strong><small>Быт, деньги, работа</small></button>
+          <button class="action-card peach" data-go="support"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.6 12 21 12 21z"/></svg></span><span class="card-arrow">↗</span><strong>Помочь себе</strong><small>Дневник и упражнения</small></button>
+          <button class="action-card blue" data-go="help"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 20c.5-4 3-6 7.5-6 2 0 3.5.5 4.7 1.4L12.8 18H9l-2 2z"/><path d="m16 16 5 5"/></svg></span><span class="card-arrow">↗</span><strong>Специалист</strong><small>Найти помощь рядом</small></button>
+          <button class="action-card green" data-go="path"><span class="action-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5M17 5h4v2a5 5 0 0 1-5 5M12 11v6m-4 4h8m-7-4h6v4H9z"/></svg></span><span class="card-arrow">↗</span><strong>Мои достижения</strong><small>Смотреть свой прогресс</small></button>
         </div>
-        <section class="support-banner"><div class="support-symbol">♡</div><div><strong>Сейчас непросто?</strong><p>Можно остановиться, выдохнуть и выбрать, какая поддержка нужна.</p></div><button class="round-arrow" data-go="support" aria-label="Открыть поддержку">↗</button></section>
-        <p class="quiet-note">Тебе не нужно проходить этот путь идеально. Достаточно продолжать.</p>
+        <section class="support-banner"><div class="support-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.6 12 21 12 21z"/></svg></div><div><strong>Сейчас непросто?</strong><p>Можно остановиться, выдохнуть и выбрать, какая поддержка нужна.</p></div><button class="round-arrow" data-go="support" aria-label="Открыть поддержку">↗</button></section>
+        <p class="quiet-note">Каждый день — это движение вперёд.</p>
       </section>
 
       <section class="page" id="page-path" aria-labelledby="pathTitle">
@@ -104,22 +110,10 @@
     </main>
 
     <nav class="bottom-nav" aria-label="Основная навигация">
-      <button class="nav-item active" data-page="home" aria-current="page">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-        <span>Главная</span>
-      </button>
-      <button class="nav-item" data-page="path">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h9a4 4 0 0 1 0 8h-1"/><path d="m10 4-3 3 3 3M17 17H8a4 4 0 0 1 0-8h1"/><path d="m14 20 3-3-3-3"/></svg>
-        <span>Мой путь</span>
-      </button>
-      <button class="nav-item" data-page="support">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
-        <span>Поддержка</span>
-      </button>
-      <button class="nav-item" data-page="profile">
-        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21z"/></svg>
-        <span>Профиль</span>
-      </button>
+      <button class="nav-item active" data-page="home" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 10 9.5-7.5 9.5 7.5v10a1.5 1.5 0 0 1-1.5 1.5h-5.5v-7h-5v7H4A1.5 1.5 0 0 1 2.5 20z"/></svg><span>Главная</span></button>
+      <button class="nav-item" data-page="path"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h9a4.5 4.5 0 0 1 0 9h-1.5l2.5-2.5M17 18.5H8a4.5 4.5 0 0 1 0-9h1.5L7 12"/></svg><span>Мой путь</span></button>
+      <button class="nav-item" data-page="support"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8.5-5.4-8.5-11.2A4.7 4.7 0 0 1 12 7.3a4.7 4.7 0 0 1 8.5 2.5C20.5 15.6 12 21 12 21z"/></svg><span>Поддержка</span></button>
+      <button class="nav-item" data-page="profile"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4M4 21c.3-4.1 3.1-6.5 8-6.5s7.7 2.4 8 6.5z"/></svg><span>Профиль</span></button>
     </nav>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
