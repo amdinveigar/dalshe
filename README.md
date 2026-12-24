@@ -29,7 +29,7 @@ Workers Builds и классический Pages — разные вариант
 Для Cloudflare Pages без фреймворка:
 - Framework preset: None
 - Build command: пусто
-- Build output directory: `/` (корень проекта)
+- Build output directory: `.` (корень проекта)
 - Root directory: `/`
 
 Не перемещай текущие файлы в `public/` без отдельной миграции: GitHub Pages и PWA сейчас используют корневую структуру.
