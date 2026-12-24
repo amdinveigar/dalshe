@@ -9,12 +9,17 @@
 
 ## Рекомендуемая схема размещения
 
-1. **Frontend:** Cloudflare Pages, подключённый к этому GitHub-репозиторию. Для текущего сайта сборка не нужна: Build command оставить пустым, каталог публикации — корень репозитория (`/`).
-2. **Backend:** отдельный Node.js-хостинг/VPS. Cloudflare Pages не запускает Node.js API.
+1. **Frontend:** Cloudflare Workers Builds с GitHub-интеграцией. Worker `dalshe` раздаёт только содержимое папки `public/`, указанной в `wrangler.jsonc`.
+2. **Backend:** отдельный Node.js-хостинг/VPS. Cloudflare Workers не запускает существующий Express/MySQL сервер как обычный Node.js-процесс.
 3. **Database:** MySQL на сервере Backend либо отдельный управляемый MySQL. Не открывать порт БД всему интернету.
-4. **Domain:** `dalshe.org` в Cloudflare. Сначала подключить домен к опубликованному Pages-проекту; API позднее разместить на отдельном поддомене, например `api.dalshe.org`.
+4. **Domain:** `dalshe.org` в Cloudflare. Сначала проверить сайт на `*.workers.dev`, затем добавить Custom Domain к Worker. API позднее разместить отдельно, например на `api.dalshe.org`.
 
-Workers Builds и классический Pages — разные варианты размещения. Не добавляй `npx wrangler deploy` в настройки Pages. Если Dashboard открывает мастер Worker, выйди из него и используй путь Cloudflare Pages → Import an existing Git repository / Continue to Pages.
+Для Workers Builds:
+- Build command: оставить пустым (сайт — обычные статические файлы).
+- Deploy command: оставить `npx wrangler deploy`.
+- Preview command: оставить значение по умолчанию; Preview builds можно пока отключить.
+- Protect with Cloudflare Access: выключено для публичного сайта.
+- Worker name в `wrangler.jsonc` должен совпадать с именем проекта в Cloudflare: `dalshe`.
 
 ## Клиентская часть
 
@@ -26,13 +31,7 @@ Workers Builds и классический Pages — разные вариант
 - `manifest.webmanifest`
 - `icons/`
 
-Для Cloudflare Pages без фреймворка:
-- Framework preset: None
-- Build command: пусто
-- Build output directory: `.` (корень проекта)
-- Root directory: `/`
-
-Не перемещай текущие файлы в `public/` без отдельной миграции: GitHub Pages и PWA сейчас используют корневую структуру.
+Для Cloudflare Workers используется отдельная папка `public/`, чтобы исходники Backend, SQL-схемы и документация не попали в публичные статические файлы. Корневые файлы оставлены на месте для текущего GitHub Pages и совместимости.
 
 ## Серверная часть
 
