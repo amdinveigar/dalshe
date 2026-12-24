@@ -119,3 +119,112 @@
   .hero h1 { font-size: 50px; }
   .bottom-nav .nav-item { min-width: 112px; }
 }
+
+
+/* Светлая палитра: тёплый фон, мягкие пастельные акценты и спокойный зелёный. */
+:root {
+  --ink: #293a32;
+  --muted: #7e8c83;
+  --green: #5d8b70;
+  --green-dark: #426b55;
+  --paper: #fbfaf7;
+  --white: #fffefa;
+  --line: #eceee8;
+}
+body { background: #f4f5ef; color: var(--ink); }
+.app-shell { background: var(--paper); }
+.brand-mark { background: #e6efe5; }
+.brand-mark svg { stroke: #5b876d; }
+.brand-period { color: #91ad8f; }
+.icon-button { background: #fffefa; border-color: #e9ece5; color: #496b56; }
+.hero { background: linear-gradient(115deg, #e5f0e8 0%, #edf2e9 56%, #f5eee4 100%); }
+.hero h1 { color: #2d4035; }
+.hero h1 em { color: #6f9478; }
+.hero-kicker, .hero-text { color: #718477; }
+.sun { background: #f4e5c9; }
+.hill-back { background: #d2e1ce; }
+.hill-front { background: #a9c5a7; }
+.action-card.lilac { background: #f0eaf5; }
+.action-card.peach { background: #faeee2; }
+.action-card.blue { background: #e9f0f5; }
+.action-card.green { background: #eaf1e4; }
+.action-icon { color: #5c8068; background: #ffffffb8; }
+.support-banner { background: #f8eeeb; }
+.support-symbol { background: #fffaf5; color: #a87568; }
+.round-arrow { background: #fffaf7; color: #8b6c62; }
+.stat-panel, .profile-card { background: #eaf2e9; }
+.content-card, .learning-card { background: #fffefa; border-color: #edf0e9; }
+.reflection-card { background: #f2f0e8; }
+.breathing-card { background: #eaf2e9; }
+.breathing-orb { background: radial-gradient(circle at 35% 30%, #fffefa, #cbdFca); color: #52775f; box-shadow: 0 0 0 12px #dceadd; }
+.secondary-button { color: #4e765b; border-color: #d9e5d8; }
+.urgent-card { background: #fbefeb; }
+.privacy-note { border-color: #e9ece5; }
+.bottom-nav { background: #fffefaed; border-color: #e9ede6; }
+.nav-item { color: #87948b; }
+.nav-item.active { color: #426f55; }
+.nav-item.active .nav-icon { background: #e8f1e7; }
+.toast { background: #426b55; }
+
+/* Единые векторные иконки в навигации. */
+.nav-icon {
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-item.active .nav-icon { color: #4f7c5d; }
+.nav-item { transition: color .18s ease, background .18s ease; }
+
+/* На телефонах навигация остаётся снизу, на широких экранах переезжает наверх. */
+@media (min-width: 900px) {
+  .app-shell { background: var(--paper); }
+  .bottom-nav {
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    order: 1;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 30px;
+    padding: 8px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    border: 1px solid #e9ede6;
+    border-radius: 17px;
+    background: #fffefa;
+    box-shadow: 0 8px 24px #263d3009;
+    backdrop-filter: none;
+  }
+  .bottom-nav .nav-item {
+    min-width: 126px;
+    min-height: 44px;
+    padding: 0 15px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 11px;
+    font-size: 12px;
+  }
+  .bottom-nav .nav-icon {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+  }
+  .bottom-nav .nav-item.active {
+    background: #edf4eb;
+    color: #426b55;
+  }
+  .bottom-nav .nav-item.active .nav-icon {
+    width: 19px;
+    height: 19px;
+    background: transparent;
+  }
+}
