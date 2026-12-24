@@ -104,10 +104,22 @@
     </main>
 
     <nav class="bottom-nav" aria-label="Основная навигация">
-      <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Главная</span></button>
-      <button class="nav-item" data-page="path"><span class="nav-icon">↗</span><span>Мой путь</span></button>
-      <button class="nav-item" data-page="support"><span class="nav-icon">♡</span><span>Поддержка</span></button>
-      <button class="nav-item" data-page="profile"><span class="nav-icon">○</span><span>Профиль</span></button>
+      <button class="nav-item active" data-page="home" aria-current="page">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Главная</span>
+      </button>
+      <button class="nav-item" data-page="path">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h9a4 4 0 0 1 0 8h-1"/><path d="m10 4-3 3 3 3M17 17H8a4 4 0 0 1 0-8h1"/><path d="m14 20 3-3-3-3"/></svg>
+        <span>Мой путь</span>
+      </button>
+      <button class="nav-item" data-page="support">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
+        <span>Поддержка</span>
+      </button>
+      <button class="nav-item" data-page="profile">
+        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21z"/></svg>
+        <span>Профиль</span>
+      </button>
     </nav>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
