@@ -8,12 +8,13 @@
   <title>Дальше — шаг за шагом</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="Дальше — главная">
+      <a class="brand" href="#home" data-go="home" aria-label="Дальше — главная">
         <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-5-2.5-7.5-6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 14 17 17.5 12 20Z"/><path d="M12 18V8m0 6c-2.5-.3-4-1.7-4.7-3.6M12 13c2.2-.3 3.6-1.5 4.3-3.3"/></svg></span>
         <span>дальше<span class="brand-period">.</span></span>
       </a>
@@ -32,29 +33,17 @@
             <p class="hero-text">Не нужно менять всё сразу. Иногда достаточно одного небольшого шага.</p>
             <button class="primary-button" data-go="path">Мой следующий шаг <span aria-hidden="true">↗</span></button>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
-            <div class="art-sprout">✳</div>
-          </div>
+          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="art-sprout">✳</div></div>
           <span class="hero-index">01 / 04</span>
         </section>
-
-        <div class="section-heading">
-          <div><p class="eyebrow">НАЧНИ С МАЛОГО</p><h2>Чем я могу помочь?</h2></div>
-          <span class="heading-note">Выбирай свой темп</span>
-        </div>
+        <div class="section-heading"><div><p class="eyebrow">НАЧНИ С МАЛОГО</p><h2>Чем я могу помочь?</h2></div><span class="heading-note">Выбирай свой темп</span></div>
         <div class="action-grid">
           <button class="action-card lilac" data-go="learn"><span class="action-icon">✳</span><span class="card-arrow">↗</span><strong>Научиться</strong><small>Быт, деньги, работа</small></button>
           <button class="action-card peach" data-go="support"><span class="action-icon">☼</span><span class="card-arrow">↗</span><strong>Помочь себе</strong><small>Упражнения и опора</small></button>
           <button class="action-card blue" data-go="help"><span class="action-icon">⌁</span><span class="card-arrow">↗</span><strong>Специалист</strong><small>Как найти помощь</small></button>
           <button class="action-card green" data-go="path"><span class="action-icon">↗</span><span class="card-arrow">↗</span><strong>Мой путь</strong><small>Цели и достижения</small></button>
         </div>
-
-        <section class="support-banner">
-          <div class="support-symbol">♡</div>
-          <div><strong>Сейчас непросто?</strong><p>Можно остановиться, выдохнуть и выбрать, какая поддержка нужна.</p></div>
-          <button class="round-arrow" data-go="support" aria-label="Открыть поддержку">↗</button>
-        </section>
+        <section class="support-banner"><div class="support-symbol">♡</div><div><strong>Сейчас непросто?</strong><p>Можно остановиться, выдохнуть и выбрать, какая поддержка нужна.</p></div><button class="round-arrow" data-go="support" aria-label="Открыть поддержку">↗</button></section>
         <p class="quiet-note">Тебе не нужно проходить этот путь идеально. Достаточно продолжать.</p>
       </section>
 
@@ -63,14 +52,13 @@
         <div class="stat-panel"><div><span class="stat-label">МОЯ ОТМЕТКА СЕГОДНЯ</span><strong id="checkinStatus">Ещё не отмечено</strong></div><span class="stat-flower">✳</span></div>
         <div class="content-card">
           <div class="card-topline"><span class="eyebrow">МАЛЕНЬКИЙ ШАГ</span><span class="pill">На сегодня</span></div>
-          <h2>Что я могу сделать для себя?</h2>
-          <p class="muted">Выбери простое действие. Оно не обязано быть большим.</p>
+          <h2>Что я могу сделать для себя?</h2><p class="muted">Выбери простое действие. Оно не обязано быть большим.</p>
           <div class="goal-list" id="goalList">
             <label><input type="checkbox" data-goal="water"><span class="custom-check"></span><span>Выпить стакан воды</span></label>
             <label><input type="checkbox" data-goal="walk"><span class="custom-check"></span><span>Немного прогуляться или подышать у окна</span></label>
             <label><input type="checkbox" data-goal="contact"><span class="custom-check"></span><span>Написать человеку, которому доверяю</span></label>
           </div>
-          <p class="tiny-note">Отметки сохраняются только в этом браузере на устройстве.</p>
+          <p class="tiny-note">Отметки сохраняются только в этом браузере на устройстве и сбрасываются каждый новый день.</p>
         </div>
         <div class="content-card reflection-card"><span class="eyebrow">НАПОМИНАНИЕ</span><h2>Прогресс — это не прямая линия.</h2><p>Трудный день не отменяет того, что ты уже сделал. Можно начать с маленького шага снова.</p></div>
       </section>
@@ -88,7 +76,12 @@
 
       <section class="page" id="page-support" aria-labelledby="supportTitle">
         <div class="page-intro"><p class="eyebrow">БЕРЕЖНО К СЕБЕ</p><h1 id="supportTitle">Поддержка<span class="brand-period">.</span></h1><p>Не обязательно справляться в одиночку. Выбери то, что может помочь прямо сейчас.</p></div>
-        <div class="breathing-card"><span class="eyebrow">ПАУЗА НА МИНУТУ</span><div class="breathing-orb" id="breathingOrb"><span id="breathingText">Вдохни</span></div><p id="breathingHint">Мягко вдохни, затем спокойно выдохни. Повтори несколько раз в удобном темпе.</p><button class="secondary-button" id="breathingButton">Начать упражнение</button></div>
+        <div class="breathing-card">
+          <span class="eyebrow">ПАУЗА НА МИНУТУ</span>
+          <div class="breathing-orb" id="breathingOrb" aria-live="polite"><span id="breathingText">Готов?</span></div>
+          <p id="breathingHint">Если тебе комфортно, попробуй мягко вдохнуть 4 секунды и спокойно выдохнуть 6 секунд. Не задерживай дыхание и не старайся вдохнуть глубже обычного.</p>
+          <button class="secondary-button" id="breathingButton" aria-pressed="false">Начать упражнение</button>
+        </div>
         <div class="content-card"><span class="eyebrow">ЖИВАЯ ПОДДЕРЖКА</span><h2>Свяжись с тем, кому доверяешь</h2><p class="muted">Это может быть близкий человек, лечащий специалист или местная служба помощи.</p><a class="text-link" href="#help" data-go="help">Как найти специалиста <span>↗</span></a></div>
         <div class="urgent-card"><strong>Если ты в непосредственной опасности</strong><p>Обратись в местную экстренную службу или попроси человека рядом помочь тебе прямо сейчас. Это приложение не является экстренной службой и не отправляет вызовы.</p></div>
       </section>
