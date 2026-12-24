@@ -10,3 +10,110 @@
 .breathing-orb.breathe-out { animation: breathe-out 6s ease-in-out forwards; }
 @keyframes breathe-in { from { transform: scale(.88); } to { transform: scale(1.08); } }
 @keyframes breathe-out { from { transform: scale(1.08); } to { transform: scale(.88); } }
+
+
+/* Desktop layout: сохраняем мобильную композицию, но даём широкому экрану собственную сетку. */
+.icon-button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  place-items: center;
+  align-self: center;
+  cursor: pointer;
+}
+.icon-button svg { display: block; width: 20px; height: 20px; }
+@media (min-width: 900px) {
+  body { background: #eef2ed; }
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    max-width: 1240px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 0 64px 64px;
+    background: var(--paper);
+    box-shadow: 0 0 70px #263d3010;
+  }
+  .topbar { order: 0; height: 94px; flex: 0 0 94px; }
+  .brand { font-size: 27px; gap: 12px; }
+  .brand-mark { width: 43px; height: 43px; }
+  .icon-button { width: 46px; height: 46px; flex-basis: 46px; }
+  .bottom-nav {
+    order: 1;
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 30px;
+    padding: 8px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    border: 1px solid #e6ebe5;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 8px 24px #263d3009;
+  }
+  .bottom-nav .nav-item {
+    min-width: 126px;
+    min-height: 42px;
+    padding: 0 15px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 11px;
+    font-size: 12px;
+  }
+  .bottom-nav .nav-icon { font-size: 18px; line-height: 20px; }
+  .bottom-nav .nav-item.active { background: #edf4ee; color: #416f5c; }
+  .bottom-nav .nav-item.active .nav-icon {
+    width: auto; height: auto; background: transparent; border-radius: 0;
+  }
+  main { order: 2; width: 100%; }
+  .page { max-width: 100%; }
+  .page#page-path, .page#page-learn, .page#page-support, .page#page-help, .page#page-profile {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .page-intro { padding: 28px 0 32px; }
+  .page-intro h1 { font-size: 54px; }
+  .page-intro>p:last-child { max-width: 620px; font-size: 15px; }
+  .hero {
+    min-height: 430px;
+    margin-top: 12px;
+    padding: 58px 60px;
+    border-radius: 34px;
+  }
+  .hero-copy { max-width: 520px; }
+  .hero h1 { font-size: 58px; }
+  .hero-text { max-width: 390px; font-size: 15px; }
+  .hero-art { width: 42%; height: 100%; right: 0; }
+  .sun { width: 150px; height: 150px; }
+  .hill-back { width: 440px; height: 230px; right: -55px; }
+  .hill-front { width: 420px; height: 170px; right: -45px; }
+  .section-heading { margin: 44px 0 20px; }
+  .section-heading h2 { font-size: 27px; }
+  .action-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .action-card { min-height: 172px; padding: 20px; border-radius: 23px; }
+  .action-card strong { font-size: 17px; }
+  .action-card small { font-size: 12px; }
+  .support-banner { max-width: 760px; margin-top: 26px; padding: 22px 25px; }
+  .quiet-note { margin: 30px 0 10px; }
+  .content-card { padding: 27px 30px; border-radius: 24px; }
+  .learning-card { padding: 25px 28px; grid-template-columns: 42px 1fr 20px; }
+  .learning-card h2 { font-size: 18px; }
+  .learning-card p { font-size: 13px; }
+  .breathing-card { padding: 30px; }
+  .toast { bottom: 28px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .app-shell { padding-left: 38px; padding-right: 38px; }
+  .hero { min-height: 400px; padding-left: 42px; }
+  .hero h1 { font-size: 50px; }
+  .bottom-nav .nav-item { min-width: 112px; }
+}
