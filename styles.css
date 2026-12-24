@@ -33,7 +33,7 @@
     max-width: 1240px;
     min-height: 100vh;
     margin: 0 auto;
-    padding: 0 64px 64px;
+    padding: 0 64px 124px;
     background: var(--paper);
     box-shadow: 0 0 70px #263d3010;
   }
@@ -43,21 +43,23 @@
   .icon-button { width: 46px; height: 46px; flex-basis: 46px; }
   .bottom-nav {
     order: 1;
-    position: static;
-    left: auto;
-    bottom: auto;
-    transform: none;
+    position: fixed;
+    z-index: 10;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
     width: fit-content;
-    max-width: 100%;
-    margin: 0 0 30px;
+    max-width: calc(100% - 32px);
+    margin: 0;
     padding: 8px;
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 8px;
     border: 1px solid #e6ebe5;
     border-radius: 17px;
-    background: #fff;
-    box-shadow: 0 8px 24px #263d3009;
+    background: #ffffffed;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 8px 24px #263d3018;
   }
   .bottom-nav .nav-item {
     min-width: 126px;
