@@ -4,3 +4,9 @@
 @media(min-width:650px){.app-shell{padding-left:38px;padding-right:38px}.hero{min-height:390px}.action-card{min-height:160px}.bottom-nav{padding-left:70px;padding-right:70px}}
 @media(max-width:390px){.app-shell{padding-left:17px;padding-right:17px}.hero{padding:27px 23px;min-height:345px}.hero-art{width:38%;opacity:.8}.hero h1{font-size:36px}.heading-note{display:none}.action-card{min-height:137px;padding:15px}.support-banner{padding:15px;gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Управляемое дыхательное упражнение: отдельная фаза вдоха и выдоха. */
+.breathing-orb.breathe-in { animation: breathe-in 4s ease-in-out forwards; }
+.breathing-orb.breathe-out { animation: breathe-out 6s ease-in-out forwards; }
+@keyframes breathe-in { from { transform: scale(.88); } to { transform: scale(1.08); } }
+@keyframes breathe-out { from { transform: scale(1.08); } to { transform: scale(.88); } }
