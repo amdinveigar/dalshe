@@ -7,7 +7,7 @@
 
 ## Рекомендуемая схема первого развёртывания
 - Домен и DNS: Cloudflare, основной адрес `dalshe.org`.
-- Frontend: Cloudflare Pages, Git-интеграция с GitHub, build command пустой, output directory — корень репозитория.
+- Frontend: Cloudflare Pages, Git-интеграция с GitHub, build command пустой, output directory — `.` (корень репозитория).
 - Backend: Node.js + Express на отдельном VPS/Node-хостинге; предполагаемый API-хост — `api.dalshe.org`.
 - Database: MySQL 8+ на Backend-сервере либо управляемый MySQL. Доступ к БД только из серверной сети.
 - Файлы и секреты: не хранить в публичном репозитории; секреты задавать в окружении хостинга.
