@@ -1,17 +1,31 @@
 const pages = ["home", "path", "support", "profile", "learn", "help"];
 const navButtons = [...document.querySelectorAll(".nav-item")];
 const pageEls = Object.fromEntries(pages.map(name => [name, document.getElementById(`page-${name}`)]));
-const STORAGE_KEY = "dalshe-demo-v1";
+const STORAGE_KEY = "dalshe-demo-v2";
+
+function localDateKey() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
 function readState() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"goals":[]}'); }
-  catch { return { goals: [] }; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && saved.date === localDateKey() && Array.isArray(saved.goals)) return saved;
+  } catch { /* Повреждённые или недоступные данные будут заменены пустым состоянием. */ }
+  return { date: localDateKey(), goals: [] };
 }
+
 function saveState(state) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch { showToast("Не удалось сохранить отметку в браузере"); }
 }
+
 let state = readState();
+saveState(state);
 
 function navigate(page) {
   if (!pageEls[page]) return;
@@ -22,22 +36,31 @@ function navigate(page) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
 }
-document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.go)));
+
+document.querySelectorAll("[data-go]").forEach(btn => {
+  btn.addEventListener("click", event => {
+    event.preventDefault();
+    navigate(btn.dataset.go);
+  });
+});
 navButtons.forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.page)));
+
 document.querySelectorAll("[data-goal]").forEach(input => {
   input.checked = state.goals.includes(input.dataset.goal);
   input.addEventListener("change", () => {
     const key = input.dataset.goal;
-    state.goals = input.checked ? [...new Set([...state.goals, key])] : state.goals.filter(x => x !== key);
+    state.goals = input.checked
+      ? [...new Set([...state.goals, key])]
+      : state.goals.filter(item => item !== key);
     saveState(state);
     updateProgress();
     showToast(input.checked ? "Маленький шаг засчитан" : "Отметка снята");
   });
 });
+
 function updateProgress() {
-  const status = document.getElementById("checkinStatus");
-  const count = state.goals.length;
-  status.textContent = count ? `Отмечено действий: ${count}` : "Ещё не отмечено";
+  document.getElementById("checkinStatus").textContent =
+    state.goals.length ? `Отмечено действий: ${state.goals.length}` : "Ещё не отмечено";
 }
 updateProgress();
 
@@ -55,24 +78,54 @@ const breathOrb = document.getElementById("breathingOrb");
 const breathText = document.getElementById("breathingText");
 const breathHint = document.getElementById("breathingHint");
 let breathing = false;
+let breathTimer = null;
+
+function setBreathPhase(phase) {
+  breathOrb.classList.remove("breathe-in", "breathe-out");
+  if (phase === "in") {
+    breathText.textContent = "Вдох";
+    breathHint.textContent = "Мягкий вдох — примерно 4 секунды. Не набирай воздух через силу.";
+    breathOrb.classList.add("breathe-in");
+    breathTimer = setTimeout(() => setBreathPhase("out"), 4000);
+  } else {
+    breathText.textContent = "Выдох";
+    breathHint.textContent = "Спокойный, ненапряжённый выдох — примерно 6 секунд. Не задерживай дыхание.";
+    breathOrb.classList.add("breathe-out");
+    breathTimer = setTimeout(() => setBreathPhase("in"), 6000);
+  }
+}
+
+function stopBreathing() {
+  breathing = false;
+  clearTimeout(breathTimer);
+  breathTimer = null;
+  breathOrb.classList.remove("breathe-in", "breathe-out");
+  breathText.textContent = "Готов?";
+  breathHint.textContent = "Упражнение остановлено. Продолжай дышать естественно. Если почувствовал головокружение или дискомфорт, не возобновляй его.";
+  breathButton.textContent = "Начать упражнение";
+  breathButton.setAttribute("aria-pressed", "false");
+}
+
 breathButton.addEventListener("click", () => {
-  breathing = !breathing;
-  breathOrb.classList.toggle("breathe", breathing);
-  breathText.textContent = breathing ? "Спокойно" : "Вдохни";
-  breathHint.textContent = breathing
-    ? "Следуй комфортному ритму. Если упражнение неприятно, просто остановись и дыши естественно."
-    : "Мягко вдохни, затем спокойно выдохни. Повтори несколько раз в удобном темпе.";
-  breathButton.textContent = breathing ? "Завершить упражнение" : "Начать упражнение";
+  if (breathing) {
+    stopBreathing();
+    return;
+  }
+  breathing = true;
+  breathButton.textContent = "Завершить упражнение";
+  breathButton.setAttribute("aria-pressed", "true");
+  setBreathPhase("in");
 });
 
 document.getElementById("clearDataButton").addEventListener("click", () => {
   if (!confirm("Удалить все отметки, сохранённые этим прототипом в браузере?")) return;
-  state = { goals: [] };
+  state = { date: localDateKey(), goals: [] };
   saveState(state);
   document.querySelectorAll("[data-goal]").forEach(input => input.checked = false);
   updateProgress();
   showToast("Локальные отметки очищены");
 });
+
 document.getElementById("settingsButton").addEventListener("click", () => navigate("profile"));
 
 const initial = location.hash.replace("#", "");
