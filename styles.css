@@ -366,3 +366,71 @@ body { background: #f4f5ef; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .progress-ring, .nav-item, .action-card { transition: none !important; }
 }
+
+
+/* Ещё более спокойная смена разделов. */
+.page {
+  animation: page-soft-arrive 900ms cubic-bezier(.2,.65,.25,1) both !important;
+  will-change: opacity;
+}
+@keyframes page-soft-arrive {
+  0% { opacity: 0; transform: none; }
+  100% { opacity: 1; transform: none; }
+}
+::view-transition-old(root) {
+  animation: page-soft-leave 650ms ease-in-out both !important;
+}
+::view-transition-new(root) {
+  animation: page-soft-arrive 900ms cubic-bezier(.2,.65,.25,1) both !important;
+}
+@keyframes page-soft-leave {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Геометрически центрируем кнопку настроек независимо от SVG и высоты шапки. */
+.topbar {
+  align-items: center;
+}
+.topbar .icon-button {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  line-height: 0;
+  vertical-align: middle;
+  align-self: center;
+  position: relative;
+  top: 0;
+  transform: none;
+}
+.topbar .icon-button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+}
+@media (min-width: 900px) {
+  .topbar .icon-button {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page, ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
