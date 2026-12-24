@@ -253,3 +253,116 @@ body { background: #f4f5ef; color: var(--ink); }
     animation: none !important;
   }
 }
+
+
+/* Главный экран по утверждённому макету. */
+.home-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(250px, .9fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 8px;
+}
+.home-dashboard .hero {
+  min-height: 300px;
+  margin: 0;
+  padding: 34px 36px;
+  border-radius: 28px;
+  background: linear-gradient(118deg, #dcebe4 0%, #eaf0e7 55%, #f5eadc 100%);
+}
+.home-dashboard .hero-copy { max-width: 470px; }
+.home-dashboard .hero h1 { font-size: clamp(34px, 4vw, 49px); }
+.home-dashboard .hero-art { width: 44%; height: 100%; right: 0; opacity: .9; }
+.home-dashboard .hero-text { max-width: 330px; }
+.progress-card {
+  min-width: 0;
+  border: 1px solid #edf0e8;
+  border-radius: 26px;
+  padding: 23px 20px 18px;
+  background: #fffefa;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 28px #344c3810;
+}
+.progress-card-head, .progress-card-head>div {
+  display: flex;
+  align-items: center;
+}
+.progress-card-head { justify-content: space-between; gap: 8px; }
+.progress-card-head>div { gap: 9px; }
+.progress-card-head strong { font: 700 13px Manrope, sans-serif; }
+.progress-symbol { color: #648b70; font-size: 19px; }
+.progress-period { color: #89958b; font-size: 10px; }
+.progress-main { display: flex; align-items: center; justify-content: center; gap: 17px; padding: 16px 0; }
+.progress-ring {
+  --progress: 0%;
+  width: 108px;
+  height: 108px;
+  flex: 0 0 108px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#639477 var(--progress), #e9eee5 0);
+  position: relative;
+  transition: background 700ms ease;
+}
+.progress-ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #fffefa;
+}
+.progress-ring span { position: relative; color: #6f9879; font-size: 33px; }
+.progress-main>div:last-child { display: flex; flex-direction: column; gap: 5px; }
+.progress-main>div:last-child strong { font: 800 28px Manrope; color: #293a32; }
+.progress-main>div:last-child>span { color: #849087; font-size: 11px; line-height: 1.45; }
+.progress-message {
+  background: #f1f3e8;
+  color: #697e68;
+  border-radius: 14px;
+  padding: 11px 12px;
+  text-align: center;
+  font-size: 11px;
+}
+.progress-message span { color: #d49c50; margin-right: 5px; }
+.action-icon svg, .support-symbol svg {
+  width: 23px;
+  height: 23px;
+  display: block;
+  fill: currentColor;
+  stroke: none;
+}
+.action-card .action-icon { width: 44px; height: 44px; border-radius: 15px; }
+.action-card .card-arrow { width: 25px; height: 25px; border-radius: 50%; background: #ffffffa8; display: grid; place-items: center; }
+.support-symbol svg { width: 24px; height: 24px; }
+.nav-icon { fill: currentColor; stroke: none; }
+.nav-item:nth-child(2) .nav-icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-item.active .nav-icon { background: transparent; }
+.nav-item.active { color: #376b4e; }
+.nav-item { font-size: 10px; }
+.nav-item:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid #a9c9ae;
+  outline-offset: 3px;
+}
+.quiet-note { padding: 17px 20px; background: linear-gradient(90deg,#eaf1e5,#f1f2e7); border-radius: 18px; color: #687e68; }
+@media (max-width: 899px) {
+  .home-dashboard { grid-template-columns: 1fr; gap: 14px; }
+  .home-dashboard .hero { min-height: 340px; padding: 29px 25px; }
+  .home-dashboard .hero h1 { font-size: clamp(34px, 8vw, 43px); }
+  .progress-card { padding: 18px; }
+  .progress-main { justify-content: flex-start; }
+  .progress-ring { width: 88px; height: 88px; flex-basis: 88px; }
+  .action-card .action-icon { width: 40px; height: 40px; }
+}
+@media (min-width: 900px) {
+  .home-dashboard { grid-template-columns: minmax(0, 2.2fr) minmax(270px, .88fr); gap: 20px; }
+  .home-dashboard .hero { min-height: 300px; }
+  .home-dashboard .hero h1 { font-size: clamp(39px, 4vw, 53px); }
+  .action-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .action-card { min-height: 158px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-ring, .nav-item, .action-card { transition: none !important; }
+}
