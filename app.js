@@ -79,6 +79,10 @@ document.querySelectorAll("[data-goal]").forEach(input => {
 function updateProgress() {
   document.getElementById("checkinStatus").textContent =
     state.goals.length ? `Отмечено действий: ${state.goals.length}` : "Ещё не отмечено";
+  const homeCount = document.getElementById("homeProgressCount");
+  const ring = document.querySelector(".progress-ring");
+  if (homeCount) homeCount.textContent = `${state.goals.length} / 3`;
+  if (ring) ring.style.setProperty("--progress", `${(state.goals.length / 3) * 100}%`);
 }
 updateProgress();
 
