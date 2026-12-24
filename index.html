@@ -88,6 +88,47 @@
           <p id="breathingHint">Если тебе комфортно, попробуй мягко вдохнуть 4 секунды и спокойно выдохнуть 6 секунд. Не задерживай дыхание и не старайся вдохнуть глубже обычного.</p>
           <button class="secondary-button" id="breathingButton" aria-pressed="false">Начать упражнение</button>
         </div>
+
+        <div class="support-exercises">
+          <div class="support-section-heading">
+            <span class="eyebrow">КОГДА НУЖНО ЗАЗЕМЛИТЬСЯ</span>
+            <h2>Небольшие упражнения для себя</h2>
+            <p>Выбери одно. Не нужно выполнять всё сразу — можно остановиться в любой момент.</p>
+          </div>
+
+          <article class="exercise-card visual-exercise" data-exercise="visual">
+            <div class="exercise-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+            </div>
+            <span class="exercise-label">ЗРИТЕЛЬНОЕ УПРАЖНЕНИЕ</span>
+            <h3>Мягко оглядеться</h3>
+            <p class="exercise-description">Переключи внимание на то, что находится вокруг. Не нужно специально двигать глазами или смотреть на яркий свет.</p>
+            <div class="exercise-step" data-exercise-step aria-live="polite">Когда будешь готов, нажми «Начать». Можно выполнять упражнение сидя.</div>
+            <div class="exercise-progress" data-exercise-progress>Небольшая практика · в своём темпе</div>
+            <div class="exercise-actions">
+              <button class="secondary-button exercise-start" data-exercise-action="start">Начать</button>
+              <button class="secondary-button exercise-next" data-exercise-action="next" hidden>Дальше</button>
+              <button class="exercise-stop" data-exercise-action="stop" hidden>Завершить</button>
+            </div>
+          </article>
+
+          <article class="exercise-card panic-exercise" data-exercise="panic">
+            <div class="exercise-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-7.5-10A4.2 4.2 0 0 1 12 8.2 4.2 4.2 0 0 1 19.5 11c0 5.3-7.5 10-7.5 10Z"/><path d="M12 4V2m-8 4L2.5 4.5m17 1.5L21.5 4.5"/></svg>
+            </div>
+            <span class="exercise-label">ЕСЛИ НАКРЫВАЕТ ТРЕВОГА</span>
+            <h3>Пережить волну паники</h3>
+            <p class="exercise-description">Это спокойная последовательность действий, а не проверка на правильность. Делай только то, что сейчас комфортно.</p>
+            <div class="exercise-step" data-exercise-step aria-live="polite">Когда будешь готов, нажми «Начать». Можно пропускать шаги.</div>
+            <div class="exercise-progress" data-exercise-progress>Без задержек дыхания и обязательного темпа</div>
+            <div class="exercise-actions">
+              <button class="secondary-button exercise-start" data-exercise-action="start">Начать</button>
+              <button class="secondary-button exercise-next" data-exercise-action="next" hidden>Дальше</button>
+              <button class="exercise-stop" data-exercise-action="stop" hidden>Завершить</button>
+            </div>
+            <p class="exercise-caution">Если симптомы новые, необычные или очень сильные, не считай их автоматически панической атакой — обратись за медицинской помощью. При непосредственной опасности попроси человека рядом вызвать местную экстренную службу.</p>
+          </article>
+        </div>
         <div class="content-card"><span class="eyebrow">ЖИВАЯ ПОДДЕРЖКА</span><h2>Свяжись с тем, кому доверяешь</h2><p class="muted">Это может быть близкий человек, лечащий специалист или местная служба помощи.</p><a class="text-link" href="#help" data-go="help">Как найти специалиста <span>↗</span></a></div>
         <div class="urgent-card"><strong>Если ты в непосредственной опасности</strong><p>Обратись в местную экстренную службу или попроси человека рядом помочь тебе прямо сейчас. Это приложение не является экстренной службой и не отправляет вызовы.</p></div>
       </section>
