@@ -22,7 +22,7 @@ function saveState() {
 let state = readState();
 saveState();
 
-function navigate(page, options = {}) {
+function renderPage(page, options = {}) {
   if (!pageEls[page]) page = "home";
   Object.entries(pageEls).forEach(([name, el]) => {
     el.classList.toggle("active", name === page);
@@ -36,6 +36,18 @@ function navigate(page, options = {}) {
   });
   if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
   if (options.scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function navigate(page, options = {}) {
+  if (!pageEls[page]) page = "home";
+  const currentPage = document.querySelector(".page.active");
+  if (currentPage && currentPage.id === `page-${page}`) return;
+  // Native cross-fade where supported; CSS entrance animation is the fallback.
+  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(() => renderPage(page, options));
+  } else {
+    renderPage(page, options);
+  }
 }
 
 // Делегирование кликов: работает и для логотипа, и для карточек, и для ссылок.
