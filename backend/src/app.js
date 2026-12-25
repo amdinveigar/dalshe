@@ -10,6 +10,8 @@ const { notFound, errorHandler } = require('./middleware/error-handler');
 
 const app = express();
 app.disable('x-powered-by');
+// Railway terminates the public connection at one trusted reverse-proxy hop.
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use(cors({
   origin: env.frontendOrigin,
