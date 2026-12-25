@@ -105,7 +105,7 @@ const I18N_ROWS = [
 ["Проверяй лицензии и квалификацию организаций. Остерегайся обещаний гарантированного излечения и методов, основанных на принуждении или унижении.","Check organizations' licenses and qualifications. Be wary of guaranteed-cure promises and methods based on coercion or humiliation.","Правярай ліцэнзіі і кваліфікацыю арганізацый. Асцерагайся абяцанняў гарантаванага выздараўлення і метадаў, заснаваных на прымусе або прыніжэнні."],
 ["ТВОИ НАСТРОЙКИ","YOUR SETTINGS","ТВАЕ НАЛАДЫ"],
 ["Профиль","Profile","Профіль"],
-["Пока это локальная версия без аккаунта. Никакие данные не отправляются на сервер.","This is currently a local version without accounts. No data is sent to a server.","Пакуль гэта лакальная версія без уліковага запісу. Ніякія звесткі не адпраўляюцца на сервер."],
+["Приложение использует гостевой профиль для серверных функций. Ежедневные отметки пока хранятся только на этом устройстве.","The app uses a guest profile for server features. Daily check-ins are currently stored only on this device.","Прыкладанне выкарыстоўвае гасцявы профіль для серверных функцый. Штодзённыя адзнакі пакуль захоўваюцца толькі на гэтай прыладзе."],
 ["Моё пространство","My space","Мая прастора"],
 ["Имя можно будет добавить позже","A name can be added later","Імя можна будзе дадаць пазней"],
 ["Локальные данные","Local data","Лакальныя звесткі"],
@@ -264,6 +264,42 @@ function saveState() {
 }
 let state = readState();
 saveState();
+
+// Guest profile is created once and then recovered through the API's HttpOnly cookie.
+const API_BASE = "https://energetic-enjoyment-production.up.railway.app/api/v1";
+async function initializeGuestProfile() {
+  try {
+    const profileResponse = await fetch(`${API_BASE}/guest-profiles/me`, {
+      method: "GET",
+      credentials: "include",
+      headers: { "Accept": "application/json" }
+    });
+
+    if (profileResponse.ok) return;
+    if (profileResponse.status !== 401) {
+      throw new Error(`Guest profile lookup failed: HTTP ${profileResponse.status}`);
+    }
+
+    const locale = activeLanguage === "EN" ? "en" : "ru";
+    const createResponse = await fetch(`${API_BASE}/guest-profiles`, {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ locale })
+    });
+
+    if (!createResponse.ok) {
+      throw new Error(`Guest profile creation failed: HTTP ${createResponse.status}`);
+    }
+  } catch (error) {
+    // Keep the app usable offline; server-backed features can retry on the next visit.
+    console.warn("[Dalshe] Guest profile is unavailable; continuing in local mode.", error);
+  }
+}
+initializeGuestProfile();
 
 function renderPage(page, options = {}) {
   if (!pageEls[page]) page = "home";
