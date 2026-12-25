@@ -1,0 +1,10 @@
+﻿.wrangler/
+node_modules/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+guest-*.txt
+guest-*.json
+*.backup
