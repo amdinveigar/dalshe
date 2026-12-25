@@ -16,7 +16,7 @@ app.use(helmet());
 app.use(cors({
   origin: env.frontendOrigin,
   credentials: true,
-  methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type']
 }));
 app.use(express.json({ limit: '16kb' }));
