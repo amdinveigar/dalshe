@@ -265,41 +265,133 @@ function saveState() {
 let state = readState();
 saveState();
 
-// Guest profile is created once and then recovered through the API's HttpOnly cookie.
+// Guest profile and server-backed progress.
 const API_BASE = "https://energetic-enjoyment-production.up.railway.app/api/v1";
+
+// Stable IDs for the six current directions. Future directions can use any valid slug.
+const PROGRAM_KEYS = Object.freeze([
+  "first-steps",
+  "daily-recovery",
+  "emotional-resilience",
+  "support-loved-ones",
+  "independent-life",
+  "difficult-moments"
+]);
+const PROGRESS_KEY_PATTERN = /^[a-z0-9][a-z0-9_-]{0,79}$/;
+const PROGRESS_STATUSES = new Set(["started", "completed", "skipped"]);
+let serverProgress = [];
+
+async function progressRequest(path, options = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    credentials: "include",
+    cache: "no-store",
+    ...options,
+    headers: {
+      "Accept": "application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    throw new Error(`Progress API failed: HTTP ${response.status}${detail ? ` — ${detail.slice(0, 240)}` : ""}`);
+  }
+
+  if (response.status === 204) return null;
+  return response.json();
+}
+
+async function loadProgramProgress() {
+  const result = await progressRequest("/guest-profiles/me/progress", {
+    method: "GET"
+  });
+  serverProgress = Array.isArray(result && result.progress) ? result.progress : [];
+  return serverProgress;
+}
+
+async function setProgramStepStatus(programKey, stepKey, status) {
+  if (
+    typeof programKey !== "string" ||
+    !PROGRESS_KEY_PATTERN.test(programKey) ||
+    typeof stepKey !== "string" ||
+    !PROGRESS_KEY_PATTERN.test(stepKey) ||
+    !PROGRESS_STATUSES.has(status)
+  ) {
+    throw new TypeError("Invalid programKey, stepKey or status.");
+  }
+
+  await guestProfileReady;
+  const result = await progressRequest("/guest-profiles/me/progress", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ programKey, stepKey, status })
+  });
+
+  const existing = serverProgress.findIndex(
+    item => item.programKey === programKey && item.stepKey === stepKey
+  );
+  const updated = {
+    ...(existing >= 0 ? serverProgress[existing] : {}),
+    programKey,
+    stepKey,
+    status
+  };
+  if (existing >= 0) serverProgress[existing] = updated;
+  else serverProgress.push(updated);
+
+  return result;
+}
+
+function getProgramProgress(programKey) {
+  return serverProgress.filter(item => item.programKey === programKey);
+}
+
+// A single API for current and future program screens to use.
+window.DalsheProgress = Object.freeze({
+  programs: PROGRAM_KEYS,
+  load: loadProgramProgress,
+  set: setProgramStepStatus,
+  get: getProgramProgress
+});
+
 async function initializeGuestProfile() {
   try {
     const profileResponse = await fetch(`${API_BASE}/guest-profiles/me`, {
       method: "GET",
       credentials: "include",
+      cache: "no-store",
       headers: { "Accept": "application/json" }
     });
 
-    if (profileResponse.ok) return;
-    if (profileResponse.status !== 401) {
+    if (!profileResponse.ok && profileResponse.status !== 401) {
       throw new Error(`Guest profile lookup failed: HTTP ${profileResponse.status}`);
     }
 
-    const locale = activeLanguage === "EN" ? "en" : "ru";
-    const createResponse = await fetch(`${API_BASE}/guest-profiles`, {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Accept": "application/json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ locale })
-    });
+    if (profileResponse.status === 401) {
+      const locale = activeLanguage === "EN" ? "en" : "ru";
+      const createResponse = await fetch(`${API_BASE}/guest-profiles`, {
+        method: "POST",
+        credentials: "include",
+        cache: "no-store",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ locale })
+      });
 
-    if (!createResponse.ok) {
-      throw new Error(`Guest profile creation failed: HTTP ${createResponse.status}`);
+      if (!createResponse.ok) {
+        throw new Error(`Guest profile creation failed: HTTP ${createResponse.status}`);
+      }
     }
+
+    await loadProgramProgress();
   } catch (error) {
     // Keep the app usable offline; server-backed features can retry on the next visit.
-    console.warn("[Dalshe] Guest profile is unavailable; continuing in local mode.", error);
+    console.warn("[Dalshe] Guest profile or progress is unavailable; continuing in local mode.", error);
   }
 }
-initializeGuestProfile();
+const guestProfileReady = initializeGuestProfile();
 
 function renderPage(page, options = {}) {
   if (!pageEls[page]) page = "home";
